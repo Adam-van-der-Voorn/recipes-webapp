@@ -77,13 +77,13 @@ function RecipeForm({ id, onSubmit: doSubmitAction, initialValues }: Props) {
   };
   const notesValidation: RegisterOptions<RecipeInput, "servings"> = {
     maxLength: {
-      value: RECIPE_FORM_INPUT_REASONABLE_LEN,
+      value: RECIPE_FORM_TEXTAREA_REASONABLE_LEN,
       "message": "Is this a novel? Please write less notes.",
     },
   };
   const instructionsValidation: RegisterOptions<RecipeInput, "servings"> = {
     maxLength: {
-      value: RECIPE_FORM_INPUT_REASONABLE_LEN,
+      value: RECIPE_FORM_TEXTAREA_REASONABLE_LEN,
       "message": "Is this a manifesto? Please write less instructions.",
     },
   };
