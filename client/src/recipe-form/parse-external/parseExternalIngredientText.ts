@@ -1,4 +1,4 @@
-import { parseExternalIngredientLine } from "../../../../shared/parse-external-recipe/parseExternalIngredientLine.ts";
+import { parseExternalIngredientLine } from "recipes-shared";
 
 export function parseExternalIngredientText(externalText: string) {
   return externalText

@@ -1,5 +1,6 @@
-import { parseExternalIngredientLine } from "../../shared/parse-external-recipe/parseExternalIngredientLine.ts";
-import { expect } from "@std/expect";
+import { parseExternalIngredientLine } from "recipes-shared";
+import { test } from "node:test";
+import assert from 'node:assert/strict';
 
 const fractionalTestCases = [
   ["¼ tsp saffron strands", "¼ tsp", "saffron strands"],
@@ -24,10 +25,10 @@ const fractionalTestCases = [
   ],
 ];
 for (const [input, quantity, ingredient] of fractionalTestCases) {
-  Deno.test(`fractional case: "${input}"`, () => {
+  test(`fractional case: "${input}"`, () => {
     const res = parseExternalIngredientLine(input);
-    expect(res?.quantity).toEqual(quantity);
-    expect(res?.ingredient).toEqual(ingredient);
+    assert.equal(res?.quantity, quantity);
+    assert.equal(res?.ingredient, ingredient);
   });
 }
 
@@ -40,10 +41,10 @@ const decimalTestCases = [
   ["salt 5.85 kg", "5.85 kg", "salt"],
 ];
 for (const [input, quantity, ingredient] of decimalTestCases) {
-  Deno.test(`decimal case: "${input}"`, () => {
+  test(`decimal case: "${input}"`, () => {
     const res = parseExternalIngredientLine(input);
-    expect(res?.quantity).toEqual(quantity);
-    expect(res?.ingredient).toEqual(ingredient);
+    assert.equal(res?.quantity, quantity);
+    assert.equal(res?.ingredient, ingredient);
   });
 }
 
@@ -77,10 +78,10 @@ const integerTestCases = [
   ["1 packet active dry yeast", "1 packet", "active dry yeast"],
 ];
 for (const [input, quantity, ingredient] of integerTestCases) {
-  Deno.test(`integer case: "${input}"`, () => {
+  test(`integer case: "${input}"`, () => {
     const res = parseExternalIngredientLine(input);
-    expect(res?.quantity).toEqual(quantity);
-    expect(res?.ingredient).toEqual(ingredient);
+    assert.equal(res?.quantity, quantity);
+    assert.equal(res?.ingredient, ingredient);
   });
 }
 
@@ -90,10 +91,10 @@ const nullTestCases = [
   ["a sentence. with punctuation", null, "a sentence. with punctuation"],
 ];
 for (const [input, quantity, ingredient] of nullTestCases) {
-  Deno.test(`null case: "${input}"`, () => {
+  test(`null case: "${input}"`, () => {
     const res = parseExternalIngredientLine(input as any);
-    expect(res?.quantity).toEqual(quantity);
-    expect(res?.ingredient).toEqual(ingredient);
+    assert.equal(res?.quantity, quantity);
+    assert.equal(res?.ingredient, ingredient);
   });
 }
 
@@ -106,9 +107,9 @@ const multiTestCases = [
   ],
 ];
 for (const [input, quantity, ingredient] of multiTestCases) {
-  Deno.test(`multi case: "${input}"`, () => {
+  test(`multi case: "${input}"`, () => {
     const res = parseExternalIngredientLine(input);
-    expect(res?.quantity).toEqual(quantity);
-    expect(res?.ingredient).toEqual(ingredient);
+    assert.equal(res?.quantity, quantity);
+    assert.equal(res?.ingredient, ingredient);
   });
 }

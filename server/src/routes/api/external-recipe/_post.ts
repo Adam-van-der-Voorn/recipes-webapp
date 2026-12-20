@@ -1,16 +1,16 @@
 import { Firestore } from "firebase-admin/firestore";
-import { addNewRecipe } from "./addRecipe.ts";
+import { addNewRecipe } from "./addRecipe.js";
 import { Request, Response } from "express";
-import { extractRecipe } from "./extractRecipe.ts";
-import { MESSAGE_NO_SCHEMA_ORG } from "./constants.ts";
+import { extractRecipe } from "./extractRecipe.js";
+import { MESSAGE_NO_SCHEMA_ORG } from "./constants.js";
 import { getAuth } from "firebase-admin/auth";
 import {
   invalidUrl,
   unauthorisedInvalidJWT,
   unauthorisedNoJWT,
-} from "../../../applicationErrorCodes.ts";
-import { unknownUnexpected } from "../../../applicationErrorCodes.ts";
-import { noRecipeSchema } from "../../../applicationErrorCodes.ts";
+} from "../../../applicationErrorCodes.js";
+import { unknownUnexpected } from "../../../applicationErrorCodes.js";
+import { noRecipeSchema } from "../../../applicationErrorCodes.js";
 
 const MESSAGE_BAD_URL =
   "Invalid request. The request body must be a JSON object with a 'url' property. The value of 'url' must be a valid URL.";

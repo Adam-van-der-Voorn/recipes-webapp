@@ -1,0 +1,11 @@
+packages:
+  - client
+  - server
+  - shared
+
+allowBuilds:
+  # only used for zero-arg init in hosted context
+  # https://firebase.google.com/docs/app-hosting/firebase-sdks#automatically-initialize-firebase-admin-and-web-sdks
+  "@firebase/util": false
+  esbuild: false
+  protobufjs: true

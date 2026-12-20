@@ -1,13 +1,14 @@
-#!/usr/bin/env -S deno run --allow-read --allow-write --allow-env --allow-run
+#!/usr/bin/env node
 
 import esbuild from "esbuild";
+import type { BuildOptions } from "esbuild";
 
 const USAGE_STRING = "usage: ./bundle.ts client_dir [watch] [dev]";
 
-const args = Deno.args;
+const args = process.argv.slice(2);
 if (args.length > 3 || args.length < 1) {
   console.error(USAGE_STRING);
-  Deno.exit(1);
+  process.exit(1);
 }
 
 const clientDir = args[0];
@@ -17,7 +18,7 @@ const watch = options.includes("watch");
 
 console.log({ isDev, watch });
 
-const config: esbuild.BuildOptions = {
+const config: BuildOptions = {
   bundle: true,
   platform: "browser",
   format: "esm",
@@ -30,22 +31,21 @@ const config: esbuild.BuildOptions = {
   },
 };
 
-const mainConfig: esbuild.BuildOptions = {
+const mainConfig: BuildOptions = {
   entryPoints: [`${clientDir}/src/index.tsx`],
-  minify: isDev,
+  minify: !isDev,
   sourcemap: true,
   outfile: `${clientDir}/dist/static/js/main.bundle.js`,
   ...config,
 };
 
-/**
- * @type {import("esbuild").BuildOptions}
- */
-const serviceWorkerConfig = {
+const serviceWorkerConfig: BuildOptions = {
   entryPoints: [`${clientDir}/src/service-worker.js`],
   outdir: `${clientDir}/dist`,
   ...config,
 };
+
+console.log(mainConfig);
 
 if (watch) {
   const ctx2 = await esbuild.context({ ...mainConfig, logLevel: "info" });

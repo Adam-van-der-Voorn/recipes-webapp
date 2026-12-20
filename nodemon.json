@@ -1,0 +1,9 @@
+{
+  "watch": ["server/src", "shared/src", "client/src"],
+  "ext": "js,ts,tsx,jsx,json",
+  "ignore": ["**/*.spec.js", "**/*.spec.ts"],
+  "delay": 150,
+  "signal": "SIGTERM",
+  "exec": "scripts/dev_build.sh . && scripts/run.sh . server/dist/index.js",
+  "env": { "NODE_ENV": "development" }
+}

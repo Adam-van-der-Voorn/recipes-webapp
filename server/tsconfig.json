@@ -1,9 +1,19 @@
 {
   "compilerOptions": {
     "strict": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+    "target": "ESNext",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": [
+      "node"
+    ],
+    "skipLibCheck": true,
+    "erasableSyntaxOnly": true,
+    "outDir": "dist",
+    "rootDir": "src"
   },
   "include": [
-    "src/**/*"
+    "src/**/*",
   ]
 }

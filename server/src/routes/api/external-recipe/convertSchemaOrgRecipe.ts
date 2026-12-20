@@ -1,6 +1,6 @@
 import { HowToStep, Recipe as SchemaOrgRecipe } from "schema-dts";
 import { parse as parseIso8601Duration } from "iso8601-duration";
-import { parseExternalIngredientLine } from "../../../../../shared/parse-external-recipe/parseExternalIngredientLine.ts";
+import { parseExternalIngredientLine } from "recipes-shared";
 import he from "he";
 
 // for now, copy pasted from client/src/types/recipeTypes.ts
@@ -42,7 +42,7 @@ export type Recipe = {
 
 export function convertSchemaOrgRecipe(
   input: SchemaOrgRecipe,
-): { recipe: Recipe; warnings: string[] } {
+): { recipe: Recipe; warnings: string[]; } {
   const warnings: string[] = [];
   // start with name, as it is required
   let name: string;
@@ -111,7 +111,7 @@ export function convertSchemaOrgRecipe(
 
 function convertInstructions(
   instructionsRaw: SchemaOrgRecipe["recipeInstructions"],
-): { result: string[]; warnings: Set<string> } {
+): { result: string[]; warnings: Set<string>; } {
   let warnings = new Set<string>();
   if (!Array.isArray(instructionsRaw)) {
     // @ts-ignore - it's not an array, so make it one. trust me
@@ -148,7 +148,7 @@ type SchemaOrgIngredient =
   | SchemaOrgRecipe["recipeIngredient"];
 function convertIngredients(
   ingredientsRaw: SchemaOrgIngredient,
-): { result?: Recipe["ingredients"]; warnings: string[] } {
+): { result?: Recipe["ingredients"]; warnings: string[]; } {
   const warnSet = new Set<string>();
   let rawIngredientList: unknown[];
   if (typeof ingredientsRaw === "string") {
@@ -187,7 +187,7 @@ function convertIngredients(
 
 function convertYield(
   input: SchemaOrgRecipe,
-): { result?: string; warning?: string } {
+): { result?: string; warning?: string; } {
   if (!input.recipeYield && !input.yield) {
     return {};
   }

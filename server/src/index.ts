@@ -1,12 +1,12 @@
-import { handleRequests } from "./routes/routes.ts";
-import { setupFirebase } from "./firebaseSetup.ts";
+import { handleRequests } from "./routes/routes.js";
+import { setupFirebase } from "./firebaseSetup.js";
 import express from "express";
-import argParse from "./argparse.ts";
-import * as path from "@std/path";
+import argParse from "./argparse.js";
+import * as path from "node:path";
 
 const { staticDir, secretServiceAccountPath, port, serverIp } = argParse();
 
-const staticDirResolved = await path.resolve(staticDir);
+const staticDirResolved = path.resolve(staticDir);
 
 const app = setupFirebase(secretServiceAccountPath);
 

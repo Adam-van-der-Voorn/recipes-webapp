@@ -1,11 +1,11 @@
 import { Request, Response } from "express";
-import { extractRecipe } from "./extractRecipe.ts";
-import { MESSAGE_NO_SCHEMA_ORG } from "./constants.ts";
+import { extractRecipe } from "./extractRecipe.js";
+import { MESSAGE_NO_SCHEMA_ORG } from "./constants.js";
 import {
   invalidUrl,
   noRecipeSchema,
   unknownUnexpected,
-} from "../../../applicationErrorCodes.ts";
+} from "../../../applicationErrorCodes.js";
 
 const MESSAGE_BAD_URL =
   "Invalid request. The request must include a 'url' query parameter. The value of 'url' must be a valid URL.";

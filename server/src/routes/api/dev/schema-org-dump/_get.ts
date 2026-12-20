@@ -1,9 +1,8 @@
-// deno-lint-ignore-file no-explicit-any
 import { Request, Response } from "express";
 import {
   invalidUrl,
   unknownUnexpected,
-} from "../../../../applicationErrorCodes.ts";
+} from "../../../../applicationErrorCodes.js";
 import { parse as parseHTML } from "node-html-parser";
 
 const MESSAGE_BAD_URL =

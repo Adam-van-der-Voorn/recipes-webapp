@@ -28,6 +28,10 @@ secret.json
 
 
 client/dist/static/js/*.bundle.*
+server/dist
+shared/dist
+.cache
+
 ts-out
 target
 deploy.sh

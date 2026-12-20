@@ -1,0 +1,24 @@
+{
+  "name": "recipes-client",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "convert-units": "^2.3.4",
+    "firebase": "^11.10.0",
+    "fuse.js": "^7.1.0",
+    "react": "19.2.x",
+    "react-dom": "19.2.x",
+    "react-hook-form": "^7.59.0",
+    "react-icons": "5.5.0",
+    "typescript": "^7.0.2",
+    "uuid": "^11.1.0",
+    "recipes-shared": "workspace:*",
+    "react-router-dom": "^6.24.1",
+    "reactjs-popup": "^2.0.6"
+  },
+  "devDependencies": {
+    "@types/convert-units": "^2.3.11",
+    "@types/react": "19.2.x",
+    "@types/react-dom": "19.2.x"
+  }
+}

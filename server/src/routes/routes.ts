@@ -1,11 +1,12 @@
 import admin from "firebase-admin";
-import express, { Express, NextFunction, Request, Response } from "express";
-import { addRecipeFromUrl } from "./api/external-recipe/_post.ts";
-import { getRecipeFromUrl } from "./api/external-recipe/_get.ts";
+import express from "express";
+import type { Express, NextFunction, Request, Response } from "express";
+import { addRecipeFromUrl } from "./api/external-recipe/_post.js";
+import { getRecipeFromUrl } from "./api/external-recipe/_get.js";
 
-import { notFound } from "../applicationErrorCodes.ts";
-import { getSchemaOrgDump } from "./api/dev/schema-org-dump/_get.ts";
-import * as path from "@std/path";
+import { notFound } from "../applicationErrorCodes.js";
+import { getSchemaOrgDump } from "./api/dev/schema-org-dump/_get.js";
+import * as path from "node:path";
 
 export type ResponseData = {
   body: Record<string, unknown>;

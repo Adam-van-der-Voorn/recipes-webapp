@@ -7,7 +7,7 @@ PROJECT_ROOT=$(pwd)
 
 case "$1" in
     dev)
-        "$PROJECT_ROOT/scripts/develop.sh" "$PROJECT_ROOT"
+        "$PROJECT_ROOT/node_modules/.bin/nodemon" --config "$PROJECT_ROOT/nodemon.json"
         ;;
     production_build)
         "$PROJECT_ROOT/scripts/prod_build.sh" "$PROJECT_ROOT"

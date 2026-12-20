@@ -41,7 +41,7 @@ function IngredientsField({ setValue, control, register, trigger }: Props) {
     // in this case, we do want to only run on mount
     // further changes to the percentage fields will
     // be done via user input
-    // eslint-disable-next-line reacthooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const localToGlobalIdx = (subListIdx: number, localIdx: number) => {

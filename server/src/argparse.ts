@@ -1,25 +1,33 @@
-import { parseArgs } from "@std/cli/parse-args";
+import { parseArgs } from "node:util";
 
 const PARAM_MESSAGE =
   "required params: port, static-dir, fb-secrets-file, server";
 
 export default function argParse() {
-  const args = parseArgs(Deno.args);
-  const port = args["port"];
+  const { values } = parseArgs({
+    options: {
+      "port": { type: "string" },
+      "static-dir": { type: "string" },
+      "fb-secrets-file": { type: "string" },
+      "server": { type: "string" },
+    },
+  });
+  const portStr = values["port"];
   // TODO validate these are real directories
-  const staticDir = args["static-dir"];
-  const secretServiceAccountPath = args["fb-secrets-file"];
-  const serverIp = args["server"];
+  const staticDir = values["static-dir"];
+  const secretServiceAccountPath = values["fb-secrets-file"];
+  const serverIp = values["server"];
 
-  if (!port || !staticDir || !secretServiceAccountPath || !serverIp) {
+  if (!portStr || !staticDir || !secretServiceAccountPath || !serverIp) {
     console.error(PARAM_MESSAGE);
-    Deno.exit(1);
+    process.exit(1);
   }
 
-  if (typeof port !== "number") {
+  const port = Number(portStr);
+  if (!Number.isInteger(port)) {
     console.error(PARAM_MESSAGE);
     console.error("port must be a number");
-    Deno.exit(1);
+    process.exit(1);
   }
 
   const parsed = { port, staticDir, secretServiceAccountPath, serverIp };

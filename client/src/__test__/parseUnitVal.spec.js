@@ -1,5 +1,7 @@
-import { parseUnitVal } from "../../client/src/recipe-form/parseUnitValInputs.ts";
-import { expect } from "@std/expect";
+import assert from "node:assert/strict";
+import { parseUnitVal } from "../recipe-form/parseUnitValInputs.js";
+import { test } from "node:test";
+
 const validInputQuantityCases = [
   ["1g", { value: 1, unit: "g" }],
   ["1 g", { value: 1, unit: "g" }],
@@ -10,12 +12,15 @@ const validInputQuantityCases = [
   ["12 g ", { value: 12, unit: "g" }],
   ["12.01 g", { value: 12.01, unit: "g" }],
   ["100long unit", { value: 100, unit: "long unit" }],
-  ["45.000 long unit MULTI word", { value: 45, unit: "long unit MULTI word" }],
+  ["45.000 long unit MULTI word", {
+    value: 45,
+    unit: "long unit MULTI word",
+  }],
 ];
 for (const [input, expected] of validInputQuantityCases) {
-  Deno.test(`valid input quantity: ${input}`, () => {
+  test(`valid input quantity: ${input}`, () => {
     const actual = parseUnitVal(input);
-    expect(actual).toEqual(expected);
+    assert.equal(actual, expected);
   });
 }
 
@@ -33,5 +38,5 @@ const invalidInputQuantityCases = [
 ];
 for (const input of invalidInputQuantityCases) {
   const output = parseUnitVal(input);
-  expect(output).toEqual(undefined);
+  assert.equal(output, undefined);
 }
