@@ -2,33 +2,20 @@
 
 set -e
 
-project_root=$1
-
-cd "$project_root"
-
-scripts/clean.sh .
+pnpm run clean
 
 mkdir -p target
 
 pnpm install --frozen-lockfile
 
-echo ""
-echo "-- shared build --"
-node_modules/.bin/tsc --project shared/tsconfig.json
+pnpm --filter recipes-shared build
 
-echo ""
-echo "-- backend build --"
-node_modules/.bin/tsc --project server/tsconfig.json
+pnpm --filter recipes-server build
 pnpm --filter recipes-server deploy --prod "target/server"
 
-echo ""
-echo "-- frontend build --"
-./scripts/bundle.ts ./client
+pnpm --filter recipes-client run build
 cp -r client/dist target/dist
 
-echo ""
-echo "-- unit test --"
-"$project_root/scripts/unit_test.sh" "$project_root"
+pnpm run test
 
-echo ""
 echo "done!"

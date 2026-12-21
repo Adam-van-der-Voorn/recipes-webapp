@@ -4,6 +4,6 @@
   "ignore": ["**/*.spec.js", "**/*.spec.ts"],
   "delay": 150,
   "signal": "SIGTERM",
-  "exec": "scripts/dev_build.sh . && scripts/run.sh . server/dist/index.js",
+  "exec": "scripts/dev_build.sh && scripts/dev_run.sh",
   "env": { "NODE_ENV": "development" }
 }

@@ -1,18 +1,13 @@
 #!/bin/sh -ex
 
-project_root=$1
-
-cd "$project_root"
-
-# shared
-node_modules/.bin/tsc --project shared/tsconfig.json \
+pnpm --filter recipes-shared build \
  --incremental true \
  --tsBuildInfoFile .cache/tsbuildinfo
 
 # server
-node_modules/.bin/tsc --project server/tsconfig.json \
+pnpm --filter recipes-server build \
  --incremental true \
  --tsBuildInfoFile .cache/tsbuildinfo
 
 # client
-scripts/bundle.ts ./client dev
+pnpm --filter recipes-client build dev

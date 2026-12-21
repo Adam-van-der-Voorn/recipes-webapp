@@ -2,6 +2,9 @@
   "name": "recipes-shared",
   "private": true,
   "type": "module",
+  "scripts": {
+    "build": "tsc"
+  },
   "exports": {
     "import": "./dist/index.js",
     "types": "./dist/index.d.ts"

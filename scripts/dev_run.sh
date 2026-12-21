@@ -1,14 +1,10 @@
 #!/bin/sh -e
 
-project_root=$1
-index_file=$2
+index_file=$1
 
-if [ -z "$project_root" ] || [ -z "$index_file" ]; then
-  echo "usage: $0 <project_root> <index_file>"
-  exit 1
+if [ -z "$index_file" ]; then
+  index_file=server/dist/index.js
 fi
-
-cd "$project_root"
 
 # check index is present 
 stat "$index_file" > /dev/null

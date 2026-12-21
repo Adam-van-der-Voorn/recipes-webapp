@@ -2,6 +2,12 @@
   "name": "recipes",
   "private": true,
   "type": "module",
+  "scripts": {
+    "clean": "scripts/clean.sh",
+    "build": "scripts/prod_build.sh",
+    "start": "nodemon --config scripts/nodemon.json",
+    "test": "scripts/unit_test.sh"
+  },
   "engines": {
     "node": ">=24"
   },
