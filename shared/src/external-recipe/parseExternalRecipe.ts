@@ -101,3 +101,10 @@ export function parseExternalIngredientLine(line: string) {
   // console.log("quantity", quantity);
   return { quantity, ingredient };
 }
+
+export function parseExternalIngredientText(externalText: string) {
+  return externalText
+    .split("\n")
+    .map((line) => parseExternalIngredientLine(line))
+    .filter((p) => p !== null);
+}

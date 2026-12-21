@@ -1,1 +1,3 @@
-export { parseExternalIngredientLine } from './parse-external-recipe/parseExternalIngredientLine.js';
+export { parseExternalIngredientLine, parseExternalIngredientText } from './external-recipe/parseExternalRecipe.js';
+export { IngredientQuantity, UnitVal, parseIngredientQuantity, parseUnitVal } from './ingredient-quantity/parseIngredientQuantites.js';
+

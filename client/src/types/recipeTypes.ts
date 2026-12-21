@@ -1,9 +1,4 @@
-export type UnitVal = {
-  value: number;
-  unit: string;
-};
-
-export type IngredientQuantity = UnitVal | number | string;
+import { IngredientQuantity } from "recipes-shared";
 
 export type Ingredient = {
   name: string;

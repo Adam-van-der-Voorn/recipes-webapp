@@ -1,6 +1,6 @@
-import { parseExternalIngredientLine } from "recipes-shared";
+import { parseExternalIngredientLine } from "../external-recipe/parseExternalRecipe.js";
 import { test } from "node:test";
-import assert from 'node:assert/strict';
+import assert from "node:assert/strict";
 
 const fractionalTestCases = [
   ["¼ tsp saffron strands", "¼ tsp", "saffron strands"],
@@ -92,7 +92,7 @@ const nullTestCases = [
 ];
 for (const [input, quantity, ingredient] of nullTestCases) {
   test(`null case: "${input}"`, () => {
-    const res = parseExternalIngredientLine(input as any);
+    const res = parseExternalIngredientLine(input);
     assert.equal(res?.quantity, quantity);
     assert.equal(res?.ingredient, ingredient);
   });

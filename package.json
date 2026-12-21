@@ -12,7 +12,6 @@
     "node": ">=24"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
     "esbuild": "^0.25.5",
     "globals": "^16.3.0",
     "nodemon": "^3.1.14",

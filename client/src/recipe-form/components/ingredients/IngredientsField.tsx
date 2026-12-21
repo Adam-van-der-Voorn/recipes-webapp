@@ -6,8 +6,8 @@ import {
   useWatch,
 } from "react-hook-form";
 import { useEffect, useState } from "react";
-import { parseIngredientQuantity } from "../../parseUnitValInputs.ts";
-import { IngredientQuantity, UnitVal } from "../../../types/recipeTypes.ts";
+import { parseIngredientQuantity } from "recipes-shared";
+import { IngredientQuantity } from "recipes-shared";
 import IngredientsSubField from "./IngredientsSubField.tsx";
 import { MdMoreVert } from "react-icons/md";
 import DropdownMenu from "../../../general/dropdown/DropdownMenu.tsx";

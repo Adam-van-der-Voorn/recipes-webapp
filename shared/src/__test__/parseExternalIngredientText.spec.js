@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { parseExternalIngredientText } from "../recipe-form/parse-external/parseExternalIngredientText.js";
+import { parseExternalIngredientText } from "../external-recipe/parseExternalRecipe.js";
 import { test } from "node:test";
+
 const copySpicyGinger = `    1 kg selfraising flour
     2 tsp table salt
     2 tsp baking soda (bicarb/bread soda)
@@ -8,6 +9,7 @@ const copySpicyGinger = `    1 kg selfraising flour
     2 eggs (large)
     330 grams white granulated sugar (caster or granulated)
     250 grams butter`;
+
 const desiredSpicyGinger = [
   ["selfraising flour", "1 kg"],
   ["table salt", "2 tsp"],
@@ -17,6 +19,7 @@ const desiredSpicyGinger = [
   ["white granulated sugar (caster or granulated)", "330 grams"],
   ["butter", "250 grams"],
 ];
+
 const copyNYT = `• 2¼ cups/530 milliliters lukewarm water (105 to 110 degrees)
 
 • 2 tablespoons barley malt syrup, (available in health food stores and some well-stocked supermarkets; an equal volume of molasses is a passable substitute, but won’t impart the traditional malty flavor)
@@ -32,6 +35,7 @@ Tip: For the crustiest, chewiest bagels, use bread flour. However, you can still
 Tip: When measured by volume, Morton salt packs more densely than Diamond, making it about twice as salty. For consistent measurements across brands, either weigh it with a scale, or use half the volume of Morton.
 
 • Neutral oil, for greasing the baking sheets`;
+
 const desiredNYT = [
   ["/530 milliliters lukewarm water (105 to 110 degrees)", "2 ¼ cups"],
   [
@@ -57,6 +61,7 @@ const desiredNYT = [
   ],
   ["Neutral oil, for greasing the baking sheets", null],
 ];
+
 const copyRecipeTinEats =
   `    500 ml pure cream (Aus) / heavy cream (US) (Note 1)
     ▢ 1 vanilla pod OR 1 tsp vanilla bean paste (Note 2)
@@ -66,6 +71,7 @@ const copyRecipeTinEats =
 Toffee Topping
 
     ▢ 40 g caster sugar (superfine sugar)`;
+
 const desiredRecipeTinEats = [
   ["pure cream (Aus) / heavy cream (US) (Note 1)", "500 ml"],
   ["vanilla pod OR tsp vanilla bean paste (Note 2)", "1"],
@@ -74,6 +80,7 @@ const desiredRecipeTinEats = [
   ["Toffee Topping", null],
   ["caster sugar (superfine sugar)", "40 g"],
 ];
+
 const testCases = [
   ["NYT", copyNYT, desiredNYT],
   ["Spicy Ginger", copySpicyGinger, desiredSpicyGinger],

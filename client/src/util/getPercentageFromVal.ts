@@ -1,7 +1,7 @@
 import convert, { Unit } from "convert-units";
 import { IngredientInput } from "../types/RecipeInputTypes.ts";
 import { isConvertableUnit, isSameMeasure } from "./units.ts";
-import { parseIngredientQuantity } from "../recipe-form/parseUnitValInputs.ts";
+import { parseIngredientQuantity } from "recipes-shared";
 
 export default function getPercentageFromVal(
   subject: IngredientInput,

@@ -23,7 +23,7 @@ import { v4 as uuid4 } from "uuid";
 import Dialog from "../../../general/Dialog.tsx";
 import useModal from "../../../util/hooks/useModal.tsx";
 import AddSubstitution from "../substitutions/AddSubstitution.tsx";
-import { parseExternalIngredientText } from "../../parse-external/parseExternalIngredientText.ts";
+import { parseExternalIngredientText } from "recipes-shared";
 import { RECIPE_FORM_INPUT_REASONABLE_LEN } from "../RecipeForm.tsx";
 
 const decimalValPattern = /^\d+(\.\d+)?$/;

@@ -1,5 +1,9 @@
-import { IngredientQuantity, UnitVal } from "../types/recipeTypes.ts";
-import { parseNumStrict } from "../util/numberInputs.ts";
+export type UnitVal = {
+  value: number;
+  unit: string;
+};
+
+export type IngredientQuantity = UnitVal | number | string;
 
 const unitValGroups = /^(?<value>\d+(\.\d+)?) *(?<unit>[aA-zZ ]*?) *$/;
 
@@ -42,3 +46,14 @@ export const parseUnitVal = (input: string): UnitVal | undefined => {
     };
   } else return undefined;
 };
+
+/**
+ * does not accept tailing letters, such as 123f
+ * eg 12asd -> null
+ */
+function parseNumStrict(s: string): number | null {
+  const num = +s;
+  if (s.trim() !== "" && !isNaN(num)) {
+    return num;
+  } else return null;
+}

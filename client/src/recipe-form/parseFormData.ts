@@ -1,6 +1,6 @@
 import { Recipe } from "../types/recipeTypes.ts";
 import { RecipeInput } from "../types/RecipeInputTypes.ts";
-import { parseIngredientQuantity } from "./parseUnitValInputs.ts";
+import { parseIngredientQuantity } from "recipes-shared";
 
 export default function parseFormData(formData: RecipeInput): Recipe {
   // parse form data

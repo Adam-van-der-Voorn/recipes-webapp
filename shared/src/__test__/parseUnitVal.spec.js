@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { parseUnitVal } from "../recipe-form/parseUnitValInputs.js";
+import { parseUnitVal } from "../ingredient-quantity/parseIngredientQuantites.js";
 import { test } from "node:test";
 
 const validInputQuantityCases = [
@@ -20,7 +20,7 @@ const validInputQuantityCases = [
 for (const [input, expected] of validInputQuantityCases) {
   test(`valid input quantity: ${input}`, () => {
     const actual = parseUnitVal(input);
-    assert.equal(actual, expected);
+    assert.deepStrictEqual(actual, expected);
   });
 }
 
@@ -38,5 +38,5 @@ const invalidInputQuantityCases = [
 ];
 for (const input of invalidInputQuantityCases) {
   const output = parseUnitVal(input);
-  assert.equal(output, undefined);
+  assert.deepStrictEqual(output, undefined);
 }

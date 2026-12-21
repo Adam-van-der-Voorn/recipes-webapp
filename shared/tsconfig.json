@@ -7,11 +7,14 @@
     "target": "ESNext",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "types": [],
+    "types": [
+      "node"
+    ],
     "skipLibCheck": true,
     "erasableSyntaxOnly": true,
     "outDir": "dist",
-    "rootDir": "src"
+    "rootDir": "src",
+    "allowJs": true,
   },
   "include": [
     "src/**/*",
