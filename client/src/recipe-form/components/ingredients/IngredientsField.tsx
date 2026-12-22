@@ -101,7 +101,7 @@ function IngredientsField({ setValue, control, register, trigger }: Props) {
     };
 
   const onPercentageBlur =
-    (subListIdx: number, localIdx: number) => (ev: any) => {
+    (subListIdx: number, localIdx: number) => () => {
       const subIngredientList = lists[subListIdx];
       const subjectField = subIngredientList.ingredients[localIdx];
       const subjectPercentage = parseFloat(subjectField.percentage);
@@ -122,16 +122,16 @@ function IngredientsField({ setValue, control, register, trigger }: Props) {
           ? subjectQuantity.unit
           : undefined;
 
-        const newQuantity = getQuantityFromPercentage(
-          anchorQuantity,
-          subjectPercentage,
-          subjectUnit,
-        );
-        if (newQuantity) {
-          setQuantity(newQuantity, subListIdx, localIdx);
-        }
+      const newQuantity = getQuantityFromPercentage(
+        anchorQuantity,
+        subjectPercentage,
+        subjectUnit,
+      );
+      if (newQuantity) {
+        setQuantity(newQuantity, subListIdx, localIdx);
       }
-    };
+    }
+  };
 
   const onAnchorChange = (newAnchorIdx: number) => {
     console.log("anchor change, new idx", newAnchorIdx);

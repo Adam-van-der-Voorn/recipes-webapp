@@ -57,7 +57,7 @@ export function RecipePageContent({ recipeId, recipes }: Props) {
       setScaleInputStr(inp);
       setScaleVal(1);
     }
-    const valid = /^[\.0-9]*$/;
+    const valid = /^[.0-9]*$/;
     if (valid.test(inp)) {
       setScaleInputStr(inp);
     }

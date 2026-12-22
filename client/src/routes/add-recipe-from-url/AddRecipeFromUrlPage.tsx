@@ -2,16 +2,11 @@ import { useContext, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { GlobalContext } from "../../contexts/GlobalContext.tsx";
 import { getFromUrl } from "../../api/externalRecipe.ts";
-import { User } from "firebase/auth";
 import Loading from "../../general/placeholders/Loading.tsx";
 import AuthForm from "../../auth/AuthForm.tsx";
 import AddRecipeFromUrlOuter from "./AddRecipeFromUrlOuter.tsx";
 
-type Props = {
-  user: User;
-};
-
-function MainContent({ user }: Props) {
+function MainContent() {
   const navigate = useNavigate();
   const formRef = useRef<HTMLFormElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -56,7 +51,7 @@ function MainContent({ user }: Props) {
       if (formRef.current) {
         formRef.current.requestSubmit();
       }
-    } catch (e) {
+    } catch (_e) {
       // not a url? that's all good.
     }
   };

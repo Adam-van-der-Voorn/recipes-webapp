@@ -5,7 +5,6 @@ import RecipeForm from "../../recipe-form/components/RecipeForm.tsx";
 import { v4 as uuid4 } from "uuid";
 import { GlobalContext } from "../../contexts/GlobalContext.tsx";
 import AuthGate from "../../auth/AuthGate.tsx";
-import { isAuthed } from "../../util/auth.ts";
 
 const headerStyle: React.CSSProperties = {
   gridTemplateColumns: "auto 1fr auto",

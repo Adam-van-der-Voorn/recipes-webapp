@@ -35,6 +35,7 @@ function MainContent({ user, db }: Props) {
     });
   };
 
+  let recipe;
   if (recipeRef.current === null) {
     // populate with qp
     const id = window.location.hash;
@@ -59,11 +60,12 @@ function MainContent({ user, db }: Props) {
         }
       }
     }
-    recipeRef.current = val;
+    recipe = val;
+  }
+  else {
+    recipe = recipeRef.current
   }
 
-  // !: we know it exists as it is _always_ initalised in the above block
-  const recipe = recipeRef.current!;
   const initialValues: RecipeInput = {
     name: recipe.name || "",
     timeframe: recipe.timeframe || "",

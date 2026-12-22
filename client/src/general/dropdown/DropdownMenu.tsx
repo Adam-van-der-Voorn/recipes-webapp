@@ -15,7 +15,7 @@ type Context = {
 };
 
 export const DropdownContext = createContext<Context>({
-  setDropdownOpen: (b) => {},
+  setDropdownOpen: () => {},
 });
 
 export default function DropdownMenu(

@@ -28,7 +28,7 @@ export default function parseFormData(formData: RecipeInput): Recipe {
     recipe.ingredients = {
       lists: formData.ingredients.lists.map((sublist) => ({
         name: sublist.name,
-        ingredients: sublist.ingredients.map((ingredient, idx) => ({
+        ingredients: sublist.ingredients.map((ingredient) => ({
           name: ingredient.name,
           quantity: parseIngredientQuantity(ingredient.quantity),
           optional: ingredient.optional,

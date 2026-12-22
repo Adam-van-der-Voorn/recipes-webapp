@@ -1,6 +1,5 @@
 import {
   Control,
-  RegisterOptions,
   UseFormRegister,
   UseFormSetValue,
   useFormState,
