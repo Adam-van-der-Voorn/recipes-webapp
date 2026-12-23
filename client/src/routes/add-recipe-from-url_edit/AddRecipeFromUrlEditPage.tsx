@@ -1,4 +1,4 @@
-import { useContext, useRef } from "react";
+import { useContext, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { GlobalContext } from "../../contexts/GlobalContext.tsx";
 import Loading from "../../general/placeholders/Loading.tsx";
@@ -24,47 +24,16 @@ type Props = {
 };
 
 function MainContent({ user, db }: Props) {
-  const recipeRef = useRef<Recipe | null>(null);
+  const recipe = useMemo(() => getRecipeFromSessionStorage(), []);
 
   const { addRecipe } = useRecipeStorage(db, user.uid);
   const navigate = useNavigate();
 
   const doSubmit = (recipe: Recipe) => {
-    addRecipe(recipe, (id) => {
+    return addRecipe(recipe, (id) => {
       navigate(`/view/${id}`, { replace: true });
     });
   };
-
-  let recipe;
-  if (recipeRef.current === null) {
-    // populate with qp
-    const id = window.location.hash;
-    let val;
-    if (id === "") {
-      val = {};
-    } else {
-      // substring to rm #
-      const s = window.sessionStorage.getItem(id.substring(1));
-      if (s === null) {
-        console.log("no value in cache for id:", id);
-        val = {};
-      } else {
-        try {
-          val = JSON.parse(s);
-        } catch {
-          console.error(
-            "could not parse from sessionstorage, this should not happen. value: ",
-            s,
-          );
-          val = {};
-        }
-      }
-    }
-    recipe = val;
-  }
-  else {
-    recipe = recipeRef.current
-  }
 
   const initialValues: RecipeInput = {
     name: recipe.name || "",
@@ -135,5 +104,29 @@ export default function AddRecipeFromUrlEditPage() {
         <AuthForm auth={auth} />
       </Outer>
     );
+  }
+}
+
+function getRecipeFromSessionStorage(): Recipe {
+  const id = window.location.hash;
+  if (id === "") {
+    return { name: "" }; 
+  } else {
+    // substring to rm #
+    const s = window.sessionStorage.getItem(id.substring(1));
+    if (s === null) {
+      console.log("no value in cache for id:", id);
+      return { name: "" }
+    } else {
+      try {
+        return JSON.parse(s);
+      } catch {
+        console.error(
+          "could not parse from sessionstorage, this should not happen. value: ",
+          s,
+        );
+        return { name: "" };
+      }
+    }
   }
 }
