@@ -40,7 +40,7 @@ function onInstall(event) {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
-      cache.addAll(STATIC_RESOURCES_TO_CACHE);
+      return cache.addAll(STATIC_RESOURCES_TO_CACHE);
     })(),
   );
 }
@@ -51,14 +51,13 @@ function onActivate(event) {
   event.waitUntil(
     (async () => {
       const names = await caches.keys();
-      await Promise.all(
-        names.map((name) => {
-          if (name !== CACHE_NAME) {
-            console.log("delete cache", name);
-            return caches.delete(name);
-          }
-        }),
-      );
+      const tasks = names
+        .filter(name => name !== CACHE_NAME)
+        .map((name) => {
+          console.log(LOG_TAG, "delete cache", name);
+          return caches.delete(name);
+        })
+      await Promise.all(tasks);
     })(),
   );
 }

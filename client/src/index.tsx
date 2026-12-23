@@ -53,5 +53,13 @@ root.render(
 );
 
 if ("serviceWorker" in navigator) {
-  void navigator.serviceWorker.register("/service-worker.js");
+  navigator.serviceWorker.register("/service-worker.js")
+    .then(reg => {
+        console.log("Registered service worker", reg)
+    })
+    .catch(err => {
+      console.error("Failed to register service worker", err)
+    })
+} else {
+  console.log("no service worker in navigation")
 }
