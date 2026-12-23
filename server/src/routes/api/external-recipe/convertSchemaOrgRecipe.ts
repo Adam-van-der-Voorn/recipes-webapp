@@ -46,26 +46,34 @@ export function convertSchemaOrgRecipe(
   const warnings: string[] = [];
   // start with name, as it is required
   let name: string;
-  if (input.name !== undefined) {
-    name = input.name.toString();
+  if (typeof input.name === 'string') {
+    name = input.name
   } else {
-    if (input.alternateName !== undefined) {
-      name = input.alternateName.toString();
+    if (input.name) {
+      warnings.push(`non-string name: ${JSON.stringify(input.name)}`);
+    }
+    if (typeof input.alternateName === 'string') {
+      name = input.alternateName
     } else {
-      warnings.push("name not found");
+      warnings.push(`name will be empty due to non-string alternateName: ${JSON.stringify(input.alternateName)}`);
       name = "";
     }
   }
+
+  
+
   name = he.decode(name);
   const result: Recipe = { name };
 
   // total cook time (could also fall back to adding up all other times)
-  if (input.totalTime) {
-    const totalTimeRaw = input.totalTime.toString();
-    const durationText = convertIso8601Duration(totalTimeRaw);
+  if (typeof input.totalTime === 'string') {
+    const durationText = convertIso8601Duration(input.totalTime);
     if (durationText) {
       result.timeframe = durationText;
     }
+  }
+  else {
+    warnings.push(`non-string totalTime: ${JSON.stringify(input.totalTime)}`);
   }
 
   // recipe yield
@@ -78,9 +86,11 @@ export function convertSchemaOrgRecipe(
   }
 
   // description -> notes
-  if (input.description) {
-    const descriptionRaw = input.description.toString();
-    result.notes = he.decode(descriptionRaw);
+  if (typeof input.description === 'string') {
+    result.notes = he.decode(input.description);
+  }
+  else {
+    warnings.push(`non-string description: ${JSON.stringify(input.description)}`);
   }
 
   // ingredients
@@ -124,7 +134,13 @@ function convertInstructions(
     if (typeof el === "string") {
       instructions.push(el);
     } else if (ela["@type"] === "HowToStep") {
-      instructions.push(`${(el as HowToStep).text}`);
+      const howToStep = el as HowToStep;
+      if (typeof howToStep.text === 'string') {
+        instructions.push(`${howToStep.text}`);
+      }
+      else {
+        warnings.add("HowToStep with non string value: " + JSON.stringify(howToStep.text))
+      }
     } else if (ela["@type"] === "HowToSection") {
       // not really sure what the "correct" way to interpret a HowToSection here
       // the reason why I am implemeting it is because of this recipe:

@@ -44,7 +44,7 @@ const router = createBrowserRouter([
   },
 ]);
 
-const root = createRoot(document.getElementById("root"));
+const root = createRoot(document.getElementById("root")!);
 
 root.render(
   <React.StrictMode>
@@ -53,5 +53,5 @@ root.render(
 );
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/service-worker.js");
+  void navigator.serviceWorker.register("/service-worker.js");
 }

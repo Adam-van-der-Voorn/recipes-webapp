@@ -162,7 +162,7 @@ function IngredientsSubField(
       i++;
     }
     setValue(`ingredients.lists.${listIdx}.ingredients`, ingredientsCopy);
-    trigger(`ingredients.lists.${listIdx}.ingredients`);
+    void trigger(`ingredients.lists.${listIdx}.ingredients`);
   };
 
   function getIngredientRowIndex(input: HTMLInputElement) {

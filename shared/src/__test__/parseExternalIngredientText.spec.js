@@ -87,7 +87,8 @@ const testCases = [
   ["Recipe Tin Eats", copyRecipeTinEats, desiredRecipeTinEats],
 ];
 for (const [name, copy, expected] of testCases) {
-  test(`Directly coped from site: ${name}`, () => {
+  // oxlint-disable-next-line typescript/restrict-template-expressions typescript/no-base-to-string
+  void test(`Directly coped from site: ${name}`, () => {
     const result = parseExternalIngredientText(copy);
     let i = 0;
     for (const row of result) {

@@ -1,5 +1,5 @@
 import convert, { Unit } from "convert-units";
-import { UnitVal } from "../types/recipeTypes.ts";
+import { UnitVal } from "recipes-shared";
 import { isSameMeasure } from "../util/units.ts";
 
 export const getQuantityFromPercentage = (

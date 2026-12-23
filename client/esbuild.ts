@@ -33,5 +33,5 @@ const serviceWorkerConfig: BuildOptions = {
   ...config,
 };
 
-esbuild.build(mainConfig);
-esbuild.build(serviceWorkerConfig);
+void esbuild.build(mainConfig);
+void esbuild.build(serviceWorkerConfig);

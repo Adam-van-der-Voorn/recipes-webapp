@@ -18,7 +18,8 @@ const validInputQuantityCases = [
   }],
 ];
 for (const [input, expected] of validInputQuantityCases) {
-  test(`valid input quantity: ${input}`, () => {
+  // oxlint-disable-next-line typescript/restrict-template-expressions typescript/no-base-to-string
+  void test(`valid input quantity: ${input}`, () => {
     const actual = parseUnitVal(input);
     assert.deepStrictEqual(actual, expected);
   });
@@ -37,6 +38,8 @@ const invalidInputQuantityCases = [
   "1 ^&",
 ];
 for (const input of invalidInputQuantityCases) {
-  const output = parseUnitVal(input);
-  assert.deepStrictEqual(output, undefined);
+  void test(`invalid input quantity: ${input}`, () => {
+    const output = parseUnitVal(input);
+    assert.deepStrictEqual(output, undefined);
+  });
 }

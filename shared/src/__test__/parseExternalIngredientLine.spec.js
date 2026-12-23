@@ -25,7 +25,7 @@ const fractionalTestCases = [
   ],
 ];
 for (const [input, quantity, ingredient] of fractionalTestCases) {
-  test(`fractional case: "${input}"`, () => {
+  void test(`fractional case: "${input}"`, () => {
     const res = parseExternalIngredientLine(input);
     assert.equal(res?.quantity, quantity);
     assert.equal(res?.ingredient, ingredient);
@@ -41,7 +41,7 @@ const decimalTestCases = [
   ["salt 5.85 kg", "5.85 kg", "salt"],
 ];
 for (const [input, quantity, ingredient] of decimalTestCases) {
-  test(`decimal case: "${input}"`, () => {
+  void test(`decimal case: "${input}"`, () => {
     const res = parseExternalIngredientLine(input);
     assert.equal(res?.quantity, quantity);
     assert.equal(res?.ingredient, ingredient);
@@ -78,7 +78,7 @@ const integerTestCases = [
   ["1 packet active dry yeast", "1 packet", "active dry yeast"],
 ];
 for (const [input, quantity, ingredient] of integerTestCases) {
-  test(`integer case: "${input}"`, () => {
+  void test(`integer case: "${input}"`, () => {
     const res = parseExternalIngredientLine(input);
     assert.equal(res?.quantity, quantity);
     assert.equal(res?.ingredient, ingredient);
@@ -91,7 +91,7 @@ const nullTestCases = [
   ["a sentence. with punctuation", null, "a sentence. with punctuation"],
 ];
 for (const [input, quantity, ingredient] of nullTestCases) {
-  test(`null case: "${input}"`, () => {
+  void test(`null case: "${input}"`, () => {
     const res = parseExternalIngredientLine(input);
     assert.equal(res?.quantity, quantity);
     assert.equal(res?.ingredient, ingredient);
@@ -107,7 +107,7 @@ const multiTestCases = [
   ],
 ];
 for (const [input, quantity, ingredient] of multiTestCases) {
-  test(`multi case: "${input}"`, () => {
+  void test(`multi case: "${input}"`, () => {
     const res = parseExternalIngredientLine(input);
     assert.equal(res?.quantity, quantity);
     assert.equal(res?.ingredient, ingredient);
