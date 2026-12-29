@@ -36,14 +36,6 @@ function IngredientsField({ setValue, control, register, trigger }: Props) {
 
   const aggregatedIngredients = lists.flatMap((list) => list.ingredients);
 
-  useEffect(() => {
-    setAllPercentages(currentAnchorIdx);
-    // in this case, we do want to only run on mount
-    // further changes to the percentage fields will
-    // be done via user input
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   const localToGlobalIdx = (subListIdx: number, localIdx: number) => {
     let numPrecedingIngredients = 0;
     for (let i = 0; i < subListIdx; i++) {
@@ -118,20 +110,20 @@ function IngredientsField({ setValue, control, register, trigger }: Props) {
       if (isMathable) {
         const subjectQuantity = parseIngredientQuantity(subjectField.quantity);
         const subjectUnit = typeof subjectQuantity !== "number" &&
-            typeof subjectQuantity !== "string"
+          typeof subjectQuantity !== "string"
           ? subjectQuantity.unit
           : undefined;
 
-      const newQuantity = getQuantityFromPercentage(
-        anchorQuantity,
-        subjectPercentage,
-        subjectUnit,
-      );
-      if (newQuantity) {
-        setQuantity(newQuantity, subListIdx, localIdx);
+        const newQuantity = getQuantityFromPercentage(
+          anchorQuantity,
+          subjectPercentage,
+          subjectUnit,
+        );
+        if (newQuantity) {
+          setQuantity(newQuantity, subListIdx, localIdx);
+        }
       }
-    }
-  };
+    };
 
   const onAnchorChange = (newAnchorIdx: number) => {
     console.log("anchor change, new idx", newAnchorIdx);
@@ -193,6 +185,15 @@ function IngredientsField({ setValue, control, register, trigger }: Props) {
     }
     setHasMultipleLists(_hasMultipleLists);
   };
+
+  useEffect(() => {
+    // oxlint-disable-next-line react/immutability
+    setAllPercentages(currentAnchorIdx);
+    // in this case, we do want to only run on mount
+    // further changes to the percentage fields will
+    // be done via user input
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <>

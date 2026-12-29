@@ -6,7 +6,8 @@
     "clean": "scripts/clean.sh",
     "build": "scripts/prod_build.sh",
     "start": "nodemon --config scripts/nodemon.json",
-    "test": "scripts/unit_test.sh"
+    "test": "scripts/unit_test.sh",
+    "lint": "oxlint"
   },
   "engines": {
     "node": ">=24"
