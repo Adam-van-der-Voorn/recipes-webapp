@@ -16,7 +16,7 @@ export function useWindowDimensions() {
   useEffect(() => {
     window.addEventListener("resize", callback);
     return () => window.removeEventListener("resize", callback);
-  }, []);
+  }, [callback]);
   return {
     windowWidth: dimensions.width,
     windowHeight: dimensions.height,

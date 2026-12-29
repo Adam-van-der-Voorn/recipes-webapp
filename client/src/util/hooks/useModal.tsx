@@ -17,8 +17,8 @@ type RenderProps<Input, Result> = {
 export default function useModal<Input, Result>(
   render: (renderProps: RenderProps<Input, Result>) => ValidChild,
 ) {
-  const inputRef = useRef<undefined | Input>();
-  const onCloseRef = useRef<undefined | Callback<Result>>();
+  const inputRef = useRef<undefined | Input>(undefined);
+  const onCloseRef = useRef<undefined | Callback<Result>>(undefined);
 
   const [modalIsOpen, setModalIsOpen] = useState(false);
 

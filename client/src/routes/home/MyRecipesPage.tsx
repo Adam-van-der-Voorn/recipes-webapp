@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import MyRecipesPageContent from "./MyRecipesPageContent.tsx";
 import { useWindowDimensions } from "../../util/hooks/useWindowDimensions.ts";
-import { useContext, useLayoutEffect, useRef, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import AuthGate from "../../auth/AuthGate.tsx";
 import { GlobalContext } from "../../contexts/GlobalContext.tsx";
 
@@ -14,15 +14,13 @@ function MyRecipesPage() {
   const [dialogueOpen, setDialogueOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  useLayoutEffect(() => {
-    const threshold = 500;
-    if (!displayTitle && windowWidth > threshold) {
-      setDisplayTitle(true);
-    }
-    if (displayTitle && windowWidth < threshold) {
-      setDisplayTitle(false);
-    }
-  }, [windowWidth, displayTitle]);
+  const titleDisplayThreshold = 500;
+  if (!displayTitle && windowWidth > titleDisplayThreshold) {
+    setDisplayTitle(true);
+  }
+  if (displayTitle && windowWidth < titleDisplayThreshold) {
+    setDisplayTitle(false);
+  }
 
   const onSearchBarInput = (ev: any) => {
     setSearchQuery(ev?.target?.value ?? "");

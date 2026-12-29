@@ -5,6 +5,7 @@ import { useRef } from "react";
  */
 export default function useMount(f: () => void): void {
   const called = useRef(false);
+  // oxlint-disable-next-line react/refs -- we expect the ref to be empty
   if (!called.current) {
     f();
     called.current = true;
