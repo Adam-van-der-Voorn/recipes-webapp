@@ -103,13 +103,13 @@ function IngredientsSubField(
   const { openModal: openDialogue, modal: dialogue } = useModal<
     string,
     SubstitutionInput
-  >(({ ...renderProps }) => (
+  >(({ input, confirm, cancel }) => (
     <Dialog
       open={true}
-      onClose={() => renderProps.cancel()}
+      onClose={cancel}
       closeOnBackgroudClick
     >
-      <AddSubstitution {...renderProps} />
+      <AddSubstitution cancel={cancel} input={input} confirm={confirm} />
     </Dialog>
   ));
 
@@ -347,7 +347,7 @@ function IngredientsSubField(
                   text="Provide substitution"
                   action={() =>
                     openDialogue({
-                      input: ingredient.name,
+                      input: ingredient.name || undefined,
                       onClose: handleNewSubstitution,
                     })}
                 />

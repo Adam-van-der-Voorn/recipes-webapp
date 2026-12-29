@@ -1,10 +1,8 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import ValidChild from "../../types/ValidChild.ts";
 
-type Callback<T> = (v: T) => void;
-
 type openDialogParams<Input, Result> = {
-  input?: Input;
+  input: Input;
   onClose?: (result: Result) => void;
 };
 
@@ -14,36 +12,43 @@ type RenderProps<Input, Result> = {
   cancel: () => void;
 };
 
+type State<Input, Result> = 
+| { open: false }
+| { open: true, input: Input, onCloseFn?: ((v: Result) => void) }
+
+/**
+ * 
+ * @param render a component to render given the current modal state
+ * @returns the modal itself, and a function to open it. The open function
+ * takes some input that will be provided to the render fn.
+ */
 export default function useModal<Input, Result>(
   render: (renderProps: RenderProps<Input, Result>) => ValidChild,
 ) {
-  const inputRef = useRef<undefined | Input>(undefined);
-  const onCloseRef = useRef<undefined | Callback<Result>>(undefined);
-
-  const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [state, setState] = useState<State<Input, Result>>({ open: false });
 
   const openModal = ({ input, onClose }: openDialogParams<Input, Result>) => {
-    if (input) {
-      inputRef.current = input;
-    }
-    setModalIsOpen(true);
-    onCloseRef.current = onClose;
-  };
+    setState({
+      open: true,
+      input: input,
+      onCloseFn: onClose
+    });
+  }; 
 
   const closeModal = () => {
-    setModalIsOpen(false);
-    inputRef.current = undefined;
-    onCloseRef.current = undefined;
+    setState({ open: false });
   };
 
   const confirm = (result: Result) => {
-    onCloseRef.current!(result);
+    if (state.open && state.onCloseFn) {
+      state.onCloseFn(result);
+    }
     closeModal();
   };
 
   let modal = null;
-  if (modalIsOpen) {
-    modal = render({ input: inputRef.current!, confirm, cancel: closeModal });
+  if (state.open) {
+    modal = render({ input: state.input, confirm, cancel: closeModal });
   }
 
   return { openModal, modal };
